@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>My Portfolio | Student Project</title>
+  <style>
+    /* ---------- GLOBAL RESET & BASE STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }z
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background: #fefefe;
+      color: #1e1e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container helper for consistent width */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* section spacing */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid #e9eef3;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      letter-spacing: -0.3px;
+      border-left: 5px solid #3b82f6;
+      padding-left: 20px;
+      color: #0f172a;
+    }
+
+    /* buttons & links */
+    .btn {
+      display: inline-block;
+      background: #3b82f6;
+      color: white;
+      padding: 12px 28px;
+      text-decoration: none;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(59,130,246,0.3);
+    }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      background: rgba(255,255,255,0.96);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 18px 24px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #1e293b, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #334155;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a:hover {
+      color: #3b82f6;
+    }
+
+    .logo-side {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* hero */
+
+    .hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      padding: 80px 0;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .hero-text .highlight {
+      color: #3b82f6;
+      border-bottom: 3px solid #3b82f6;
+      display: inline-block;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin: 1.5rem 0;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #3b82f6;
+      color: #1e40af;
+    }
+
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .hero-avatar {
+      flex: 0.8;
+      text-align: center;
+    }
+
+    .avatar-box {
+      background: white;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+      background: linear-gradient(145deg, #ffffff, #eef2ff);
+    }
+
+    .avatar-box span {
+      font-size: 6rem;
+    }
+
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .skill-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      transition: all 0.25s;
+      border: 1px solid #eef2ff;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: #b9d0f8;
+      box-shadow: 0 18px 30px -12px rgba(59,130,246,0.2);
+    }
+
+    .skill-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .skill-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+  <div class="nav-container container">
+
+    <div class="logo">
+      <div>
+                    <h4>THE BUR</h4>
+                    <img src="logo.jpg" alt=""
+                    width="100"
+                    height="100"
+                    >
+                </div>
+  
+      <p class="logo"><logo class="🤖">
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>.<span class="highlight">THE BUR</span> <br>Arch Design</h1>
+        <p>Just passed SLC and turning ideas into websites using HTML & CSS. Passionate about building clean, responsive layouts for the real world.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn">📬 Hire me</a>
+          <a href="#skills" class="btn btn-outline">✨ Explore work</a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <div class="avatar-box">
+          <span>🧑‍💻</span>
+        </div>
+      </div>
+    </div>
+  </section>
+     <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact">
+    <div class="container">
+      <h2>📬 Get In Touch</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <p>📧 <strong>Email:</strong> rajdipdahal742@gmail.com.dev</p>
+          <p>📞 <strong>Phone:</strong> +977 9807390602</p>
+          <p>📍 <strong>Location:</strong> urlabari, Nepal</p>
+          <p>🌐 <strong>Portfolio:</strong> myportfolio.netlify.app</p>
+          <p style="margin-top: 20px;">👇 Send me a message — I'll reply within 24hrs!</p>
+        </div>
+        <div class="contact-form">
+          <form id="studentContactForm" action="#" method="post">
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" placeholder="Tell me about your project or just say hello!" required></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn">✨ Send Message</button>
+            <p id="formFeedback" style="margin-top: 16px; font-size: 0.85rem; text-align: center;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+   <section id="skills">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2>📌 Core Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">📄</div>
+          <h3>HTML5</h3>
+          <p>Semantic markup, forms, multimedia</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>CSS3</h3>
+          <p>Flexbox, Grid, Animations, Responsive</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">⚡</div>
+          <h3>JavaScript</h3>
+          <p>Basics & DOM manipulation</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <h3>Responsive UI</h3>
+          <p>Mobile-first design, media queries</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🎯</div>
+          <h3>Problem Solving</h3>
+          <p>Logical thinking & debugging</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</body>
+</html>
